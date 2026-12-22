@@ -1,5 +1,7 @@
 package org.example.springbootdemo;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -8,48 +10,53 @@ import java.util.List;
 public class SoftwareEngineerService {
 
     private final SoftwareEngineerRepository softwareEngineerRepository;
+    private final SoftwareEngineerMapper mapper;
+    private static final Logger log = LoggerFactory.getLogger(SoftwareEngineerService.class);
 
-    public SoftwareEngineerService(SoftwareEngineerRepository softwareEngineerRepository) {
+    public SoftwareEngineerService(SoftwareEngineerRepository softwareEngineerRepository, SoftwareEngineerMapper mapper) {
         this.softwareEngineerRepository = softwareEngineerRepository;
+        this.mapper = mapper;
     }
 
     public List<SoftwareEngineerDto> getSoftwareEngineers() {
-        return softwareEngineerRepository.findAll().stream().map(x ->
-                new SoftwareEngineerDto(
-                        x.getId(), x.getName(), x.getTechStack()
-                )).toList();
+        return softwareEngineerRepository.findAll().stream()
+                .map(mapper::toDto).toList();
     }
 
     public SoftwareEngineerDto getSoftwareEngineerById(Integer id) {
         var entity = softwareEngineerRepository.findById(id)
-                .orElseThrow(() -> new SoftwareEngineerNotFoundException(id));
-        return new SoftwareEngineerDto(entity.getId(), entity.getName(), entity.getTechStack());
+                .orElseThrow(() -> {
+                    log.warn("Retrieving engineer with {} doesn't exist", id);
+                    return new SoftwareEngineerNotFoundException(id);
+                });
+        return mapper.toDto(entity);
     }
 
     public void deleteSoftwareEngineer(Integer id) {
         if (!softwareEngineerRepository.existsById(id)) {
+            log.warn("Deleting engineer with {} doesn't exist", id);
             throw new SoftwareEngineerNotFoundException(id);
         }
         softwareEngineerRepository.deleteById(id);
+        log.info("Deleted engineer with id: {}", id);
     }
 
-    public void addSoftwareEngineer(SoftwareEngineerDto softwareEngineer) {
-        if (softwareEngineerRepository.existsById(softwareEngineer.id())) {
-            throw new SoftwareEngineerFoundException(softwareEngineer.id());
-        }
-        softwareEngineerRepository.save(new SoftwareEngineer(
-                softwareEngineer.techStack(),
-                softwareEngineer.name(),
-                softwareEngineer.id()
-        ));
+    public SoftwareEngineerDto addSoftwareEngineer(SoftwareEngineerDto softwareEngineer) {
+        var entity = softwareEngineerRepository.save(mapper.toEntity(softwareEngineer));
+        log.info("Created engineer with id: {}", entity.getId());
+        return new SoftwareEngineerDto(entity.getId(), entity.getName(), entity.getTechStack());
     }
 
     public SoftwareEngineerDto updateSoftwareEngineer(Integer id, SoftwareEngineerDto update) {
         var entity = softwareEngineerRepository.findById(id)
-                .orElseThrow(() -> new SoftwareEngineerNotFoundException(id));
+                .orElseThrow(() -> {
+                    log.warn("Updating engineer with {} doesn't exist", id);
+                    return new SoftwareEngineerNotFoundException(id);
+                });
         entity.setName(update.name());
         entity.setTechStack(update.techStack());
         softwareEngineerRepository.save(entity);
-        return new SoftwareEngineerDto(entity.getId(), entity.getName(), entity.getTechStack());
+        log.info("Updated engineer with id: {}", entity.getId());
+        return mapper.toDto(entity);
     }
 }

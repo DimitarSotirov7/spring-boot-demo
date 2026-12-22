@@ -33,8 +33,8 @@ public class SoftwareEngineerController {
     }
 
     @PostMapping
-    public void addEngineer(@RequestBody @Valid SoftwareEngineerDto softwareEngineer) {
-        softwareEngineerService.addSoftwareEngineer(softwareEngineer);
+    public SoftwareEngineerDto addEngineer(@RequestBody @Valid SoftwareEngineerDto softwareEngineer) {
+        return softwareEngineerService.addSoftwareEngineer(softwareEngineer);
     }
 
     @PutMapping("{id}")
