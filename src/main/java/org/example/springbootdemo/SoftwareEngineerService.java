@@ -2,9 +2,9 @@ package org.example.springbootdemo;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 public class SoftwareEngineerService {
@@ -21,9 +21,14 @@ public class SoftwareEngineerService {
         this.properties = properties;
     }
 
-    public List<SoftwareEngineerDto> getSoftwareEngineers() {
-        return softwareEngineerRepository.findAll().stream()
-                .map(mapper::toDto).toList();
+    public Page<SoftwareEngineerDto> getSoftwareEngineers(String techStack, Pageable pageable) {
+        var page = techStack == null
+                ? softwareEngineerRepository.findAll(pageable)
+                : softwareEngineerRepository.findByTechStack(techStack, pageable);
+        if (page.getTotalElements() == 0 && techStack != null) {
+            log.info("There are no items with {} tech stack.", techStack);
+        }
+        return page.map(mapper::toDto);
     }
 
     public SoftwareEngineerDto getSoftwareEngineerById(Integer id) {

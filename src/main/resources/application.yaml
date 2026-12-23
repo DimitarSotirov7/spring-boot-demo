@@ -8,6 +8,10 @@ spring:
     username: ${DB_USERNAME:dsotirov}
     password: ${DB_PASSWORD:password}
     driver-class-name: org.postgresql.Driver
+  data:
+    web:
+      pageable:
+        max-page-size: 100
 
 app:
   engineer:
