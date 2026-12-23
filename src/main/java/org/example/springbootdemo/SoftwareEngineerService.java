@@ -11,11 +11,14 @@ public class SoftwareEngineerService {
 
     private final SoftwareEngineerRepository softwareEngineerRepository;
     private final SoftwareEngineerMapper mapper;
+    private final EngineerProperties properties;
     private static final Logger log = LoggerFactory.getLogger(SoftwareEngineerService.class);
 
-    public SoftwareEngineerService(SoftwareEngineerRepository softwareEngineerRepository, SoftwareEngineerMapper mapper) {
+    public SoftwareEngineerService(SoftwareEngineerRepository softwareEngineerRepository, SoftwareEngineerMapper mapper,
+                                   EngineerProperties properties) {
         this.softwareEngineerRepository = softwareEngineerRepository;
         this.mapper = mapper;
+        this.properties = properties;
     }
 
     public List<SoftwareEngineerDto> getSoftwareEngineers() {
@@ -42,6 +45,10 @@ public class SoftwareEngineerService {
     }
 
     public SoftwareEngineerDto addSoftwareEngineer(SoftwareEngineerDto softwareEngineer) {
+        if (softwareEngineerRepository.count() >= properties.maxCount()) {
+            log.warn("Engineer limit of {} reached", properties.maxCount());
+            throw new EngineerLimitReachedException(properties.maxCount());
+        }
         var entity = softwareEngineerRepository.save(mapper.toEntity(softwareEngineer));
         log.info("Created engineer with id: {}", entity.getId());
         return new SoftwareEngineerDto(entity.getId(), entity.getName(), entity.getTechStack());
