@@ -78,4 +78,15 @@ Logs go to the console and to `logs/app.log`.
 
 ## Tests
 
-`./mvnw test` needs the database running. The only test so far checks that the application context starts.
+| Test class | What it checks | Database |
+|---|---|---|
+| `SoftwareEngineerControllerTest` | 201 with `Location`, 400, 404 and 409 responses, with the service mocked | Not needed |
+| `SpringBootDemoApplicationTests` | The application context starts | Needed |
+
+Run the controller tests alone:
+
+```bash
+./mvnw test -Dtest=SoftwareEngineerControllerTest
+```
+
+`./mvnw test` runs everything. It needs the database running, and with the `dev` profile it **wipes the engineer table**.
