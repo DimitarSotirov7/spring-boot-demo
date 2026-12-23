@@ -1,8 +1,10 @@
 package org.example.springbootdemo;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import jakarta.validation.Valid;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.util.List;
 
@@ -33,8 +35,11 @@ public class SoftwareEngineerController {
     }
 
     @PostMapping
-    public SoftwareEngineerDto addEngineer(@RequestBody @Valid SoftwareEngineerDto softwareEngineer) {
-        return softwareEngineerService.addSoftwareEngineer(softwareEngineer);
+    public ResponseEntity<SoftwareEngineerDto> addEngineer(@RequestBody @Valid SoftwareEngineerDto softwareEngineer) {
+        var created = softwareEngineerService.addSoftwareEngineer(softwareEngineer);
+        var location = ServletUriComponentsBuilder.fromCurrentRequest()
+                .path("/{id}").buildAndExpand(created.id()).toUri();
+        return ResponseEntity.created(location).body(created);
     }
 
     @PutMapping("{id}")
