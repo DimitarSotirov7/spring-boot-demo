@@ -81,12 +81,13 @@ Logs go to the console and to `logs/app.log`.
 | Test class | What it checks | Database |
 |---|---|---|
 | `SoftwareEngineerControllerTest` | 201 with `Location`, 400, 404 and 409 responses, with the service mocked | Not needed |
+| `SoftwareEngineerServiceTest` | Create, limit, update, delete and not-found logic, with the repository mocked | Not needed |
 | `SpringBootDemoApplicationTests` | The application context starts | Needed |
 
-Run the controller tests alone:
+Run the tests that don't need the database:
 
 ```bash
-./mvnw test -Dtest=SoftwareEngineerControllerTest
+./mvnw test '-Dtest=SoftwareEngineer*Test'
 ```
 
 `./mvnw test` runs everything. It needs the database running, and with the `dev` profile it **wipes the engineer table**.
