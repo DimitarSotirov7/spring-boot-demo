@@ -1,5 +1,13 @@
-package org.example.springbootdemo;
+package org.example.springbootdemo.service;
 
+import org.example.springbootdemo.config.EngineerProperties;
+import org.example.springbootdemo.dto.SoftwareEngineerDto;
+import org.example.springbootdemo.exception.EngineerLimitReachedException;
+import org.example.springbootdemo.exception.SoftwareEngineerNotFoundException;
+import org.example.springbootdemo.mapper.SoftwareEngineerMapper;
+import org.example.springbootdemo.messaging.EngineerEventPublisher;
+import org.example.springbootdemo.model.SoftwareEngineer;
+import org.example.springbootdemo.repository.SoftwareEngineerRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -23,10 +31,13 @@ class SoftwareEngineerServiceTest {
 
     SoftwareEngineerService service;
 
+    @Mock
+    EngineerEventPublisher publisher;
+
     @BeforeEach
     void setUp() {
         service = new SoftwareEngineerService(
-                repository, new SoftwareEngineerMapper(), new EngineerProperties(2));
+                repository, new SoftwareEngineerMapper(), publisher, new EngineerProperties(2));
     }
 
     @Test

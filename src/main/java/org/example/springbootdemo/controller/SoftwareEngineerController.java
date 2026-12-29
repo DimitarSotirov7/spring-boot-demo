@@ -1,5 +1,7 @@
-package org.example.springbootdemo;
+package org.example.springbootdemo.controller;
 
+import org.example.springbootdemo.dto.SoftwareEngineerDto;
+import org.example.springbootdemo.service.SoftwareEngineerService;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.data.web.PagedModel;

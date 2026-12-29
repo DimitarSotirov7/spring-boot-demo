@@ -77,15 +77,20 @@ Logs go to the console and to `logs/app.log`.
 
 ## Code layout
 
-| Class | Role |
-|---|---|
-| `SoftwareEngineerController` | REST endpoints |
-| `SoftwareEngineerService` | Business logic and logging |
-| `SoftwareEngineerRepository` | Database access |
-| `SoftwareEngineer`, `SoftwareEngineerDto` | Entity and API object |
-| `SoftwareEngineerMapper` | Converts between entity and DTO |
-| `GlobalExceptionHandler` | Turns exceptions into error responses |
-| `EngineerProperties` | Typed `app.engineer` settings |
+Packages under `org.example.springbootdemo`:
+
+| Package | Classes | Role |
+|---|---|---|
+| `controller` | `SoftwareEngineerController` | REST endpoints |
+| `service` | `SoftwareEngineerService` | Business logic and logging |
+| `repository` | `SoftwareEngineerRepository` | Database access |
+| `model` | `SoftwareEngineer` | JPA entity |
+| `dto` | `SoftwareEngineerDto` | API object |
+| `mapper` | `SoftwareEngineerMapper` | Converts between entity and DTO |
+| `exception` | Custom exceptions, `GlobalExceptionHandler` | Turns exceptions into error responses |
+| `config` | `EngineerProperties` | Typed `app.engineer` settings |
+| `messaging` | `EngineerEventPublisher`, `EngineerCreatedEvent` | Broker-neutral publishing contract |
+| `messaging.kafka` | `KafkaEngineerEventPublisher`, `KafkaTopicConfig` | Kafka implementation and topic |
 
 ## Tests
 

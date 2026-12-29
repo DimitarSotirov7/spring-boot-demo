@@ -1,4 +1,4 @@
-package org.example.springbootdemo;
+package org.example.springbootdemo.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

@@ -1,4 +1,4 @@
-package org.example.springbootdemo;
+package org.example.springbootdemo.exception;
 
 public class EngineerLimitReachedException extends RuntimeException {
 

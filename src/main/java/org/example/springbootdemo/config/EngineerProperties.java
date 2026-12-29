@@ -1,4 +1,4 @@
-package org.example.springbootdemo;
+package org.example.springbootdemo.config;
 
 import jakarta.validation.constraints.Min;
 import org.springframework.boot.context.properties.ConfigurationProperties;
