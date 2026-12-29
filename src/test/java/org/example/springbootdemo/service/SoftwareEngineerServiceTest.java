@@ -5,6 +5,7 @@ import org.example.springbootdemo.dto.SoftwareEngineerDto;
 import org.example.springbootdemo.exception.EngineerLimitReachedException;
 import org.example.springbootdemo.exception.SoftwareEngineerNotFoundException;
 import org.example.springbootdemo.mapper.SoftwareEngineerMapper;
+import org.example.springbootdemo.messaging.EngineerCreatedEvent;
 import org.example.springbootdemo.messaging.EngineerEventPublisher;
 import org.example.springbootdemo.model.SoftwareEngineer;
 import org.example.springbootdemo.repository.SoftwareEngineerRepository;
@@ -50,6 +51,8 @@ class SoftwareEngineerServiceTest {
         var result = service.addSoftwareEngineer(new SoftwareEngineerDto(99, "Mitko", "Java"));
 
         assertEquals(new SoftwareEngineerDto(1, "Mitko", "Java"), result);
+
+        verify(publisher).engineerCreated(new EngineerCreatedEvent(1, "Mitko", "Java"));
     }
 
     @Test
@@ -60,6 +63,8 @@ class SoftwareEngineerServiceTest {
         assertThrows(EngineerLimitReachedException.class, () -> service.addSoftwareEngineer(dto));
 
         verify(repository, never()).save(any());
+
+        verify(publisher, never()).engineerCreated(any());
     }
 
     @Test
